@@ -1,0 +1,6 @@
+node_modules/
+backend/target/
+backend/src/main/resources/static/assets/
+backend/src/main/resources/static/index.html
+GSTIN-Prototype-Download/
+GSTIN-Prototype*.zip

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f7">
+  <title>Ledgerly · GST API workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="states.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" id="brandHome" href="#search"><span class="brand-mark">L</span><span>ledgerly<small>GSTIN WORKSPACE</small></span></a>
+      <div class="side-label">API workspaces</div>
+      <nav id="mainNav" class="main-nav" aria-label="GST API workspaces">
+        <button class="nav-item active" data-page="search"><span class="nav-icon">⌕</span><span><b>Taxpayer search</b><small>Business profile</small></span></button>
+        <button class="nav-item" data-page="additional"><span class="nav-icon">✳</span><span><b>Verification details</b><small>Additional status</small></span></button>
+        <button class="nav-item" data-page="pan"><span class="nav-icon">▤</span><span><b>PAN to GSTIN</b><small>Linked registrations</small></span></button>
+        <button class="nav-item" data-page="status"><span class="nav-icon">✓</span><span><b>GSTIN status</b><small>Registration check</small></span></button>
+        <button class="nav-item" data-page="returns"><span class="nav-icon">↗</span><span><b>Returns tracker</b><small>Filing history</small></span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="demo-indicator"><span></span><div><b>Prototype mode</b><small>Using sample responses</small></div></div><button id="aboutButton" class="about-link">About this prototype <span>↗</span></button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="crumb">GST tools <span>/</span> <b id="crumbLabel">Taxpayer search</b></span><h1 id="pageTitle">Taxpayer search</h1></div><div class="top-actions"><label for="sampleSelect">Load a demo GSTIN</label><select id="sampleSelect" aria-label="Load a demo GSTIN"><option value="">Choose sample…</option></select><span class="avatar">D</span></div></header>
+
+      <div class="notice"><span>i</span><div><b>Illustrative prototype data</b><small>These records are mock responses. No GST portal is contacted.</small></div></div>
+
+      <section class="page-view active" id="page-search" data-title="Taxpayer search">
+        <div class="intro"><div class="eyebrow">API 01 · SEARCH TAXPAYER</div><h2>Look up a registered business</h2><p>Enter a GSTIN to see registration details and business locations.</p></div>
+        <form class="query-card" data-api="search"><label for="searchGstin">GSTIN</label><div class="query-row"><input id="searchGstin" name="gstin" maxlength="15" placeholder="e.g. 29AJIPA1572ER2M" autocomplete="off" required><button class="primary" type="submit">Search taxpayer <span>→</span></button></div><small class="field-hint">Use any GSTIN from the demo selector above.</small></form>
+        <div class="result-slot" id="result-search"><div class="empty-card"><div class="empty-symbol">⌕</div><b>Ready when you are</b><p>Search a GSTIN to load a sample taxpayer profile.</p></div></div>
+      </section>
+
+      <section class="page-view" id="page-additional" data-title="Verification details">
+        <div class="intro"><div class="eyebrow">API 02 · UPDATED ONLINE VERIFICATION</div><h2>Get additional taxpayer details</h2><p>Check the taxpayer’s validity, PAN, business nature and registration start date.</p></div>
+        <form class="query-card" data-api="additional"><label for="additionalGstin">GSTIN</label><div class="query-row"><input id="additionalGstin" name="gstin" maxlength="15" placeholder="Enter a 15 character GSTIN" autocomplete="off" required><button class="primary" type="submit">Verify details <span>→</span></button></div><small class="field-hint">This uses the additional verification endpoint.</small></form>
+        <div class="result-slot" id="result-additional"><div class="empty-card"><div class="empty-symbol">✳</div><b>No verification loaded</b><p>Submit a GSTIN to see the additional status response.</p></div></div>
+      </section>
+
+      <section class="page-view" id="page-pan" data-title="PAN to GSTIN">
+        <div class="intro"><div class="eyebrow">API 03 · PAN TO GSTIN</div><h2>Find registrations linked to a PAN</h2><p>Search the GST registrations associated with one Permanent Account Number.</p></div>
+        <form class="query-card" data-api="pan"><label for="panInput">PAN</label><div class="query-row"><input id="panInput" name="pan" maxlength="10" placeholder="e.g. AJIPA1572E" autocomplete="off" required><button class="primary" type="submit">Find GSTINs <span>→</span></button></div><small class="field-hint">Enter the 10 character PAN associated with a taxpayer.</small></form>
+        <div class="result-slot" id="result-pan"><div class="empty-card"><div class="empty-symbol">▤</div><b>Search by PAN</b><p>Results will list the GSTIN and registration status for each state.</p></div></div>
+      </section>
+
+      <section class="page-view" id="page-status" data-title="GSTIN status">
+        <div class="intro"><div class="eyebrow">API 04 · ONLINE VERIFICATION</div><h2>Check GST registration status</h2><p>Validate a GSTIN and see the current registration status returned by the service.</p></div>
+        <form class="query-card" data-api="status"><label for="statusGstin">GSTIN</label><div class="query-row"><input id="statusGstin" name="gstin" maxlength="15" placeholder="Enter a 15 character GSTIN" autocomplete="off" required><button class="primary" type="submit">Check status <span>→</span></button></div><small class="field-hint">This uses the basic status endpoint.</small></form>
+        <div class="result-slot" id="result-status"><div class="empty-card"><div class="empty-symbol">✓</div><b>Status check is ready</b><p>Submit a GSTIN to see its validation result.</p></div></div>
+      </section>
+
+      <section class="page-view" id="page-returns" data-title="Returns tracker">
+        <div class="intro"><div class="eyebrow">API 05 · VIEW AND TRACK RETURNS</div><h2>Review return filing history</h2><p>Choose a financial year and return type to view the available filing records.</p></div>
+        <form class="query-card" data-api="returns"><label for="returnsGstin">GSTIN</label><div class="query-row"><input id="returnsGstin" name="gstin" maxlength="15" placeholder="Enter a 15 character GSTIN" autocomplete="off" required><div class="select-wrap"><select name="fy" aria-label="Financial year"><option value="2024-25">2024–25</option><option value="2023-24">2023–24</option><option value="2022-23">2022–23</option></select></div><div class="select-wrap"><select name="type" aria-label="Return type"><option value="ALL">All return types</option><option value="GSTR1">GSTR-1</option><option value="GSTR3B">GSTR-3B</option></select></div><button class="primary" type="submit">View returns <span>→</span></button></div><small class="field-hint">The backend should handle the government API’s encryption requirements.</small></form>
+        <div class="result-slot" id="result-returns"><div class="empty-card"><div class="empty-symbol">↗</div><b>No return history loaded</b><p>Choose a GSTIN, financial year and return type to continue.</p></div></div>
+      </section>
+
+      <footer class="page-footer">Ledgerly prototype <span>·</span> Separate workspaces, ready for backend integration</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="aboutDialog" class="about-dialog"><div class="dialog-heading"><h2>About this prototype</h2><button id="closeAbout" class="close-button" aria-label="Close">×</button></div><p>Each workspace represents a separate GST API operation. The browser talks to an app backend through a small API client; the backend can later handle GST portal credentials, encryption and upstream requests.</p><p>For now, a local mock adapter returns illustrative responses for 10 sample GSTINs.</p><button id="doneAbout" class="primary">Got it</button></dialog>
+</body>
+</html>
